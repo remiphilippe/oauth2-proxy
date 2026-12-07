@@ -8,6 +8,8 @@
 
 ## Changes since v7.15.6
 
+- [#XXXX](https://github.com/oauth2-proxy/oauth2-proxy/pull/XXXX) feat: support ML-DSA (FIPS 204, RFC 9964) signed ID tokens: `ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87` in `--oidc-enabled-signing-alg`, discovery, JWKS and PEM public key files; builds with Go 1.27 and go-oidc v3.22.0 @AUTHOR
+
 # V7.15.6
 
 ## Release Highlights

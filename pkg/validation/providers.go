@@ -23,6 +23,10 @@ var supportedOIDCSigningAlgorithms = map[jose.SignatureAlgorithm]struct{}{
 	jose.PS256: {},
 	jose.PS384: {},
 	jose.PS512: {},
+	// ML-DSA (FIPS 204) as registered for JOSE by RFC 9964.
+	jose.MLDSA44: {},
+	jose.MLDSA65: {},
+	jose.MLDSA87: {},
 }
 
 // validateProviders is the initial validation migration for multiple providrers

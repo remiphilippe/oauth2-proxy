@@ -563,7 +563,7 @@ character.
 | `userIDClaim` | _string_ | UserIDClaim indicates which claim contains the user ID<br/>default set to 'email' |
 | `audienceClaims` | _[]string_ | AudienceClaim allows to define any claim that is verified against the client id<br/>By default `aud` claim is used for verification. |
 | `extraAudiences` | _[]string_ | ExtraAudiences is a list of additional audiences that are allowed<br/>to pass verification in addition to the client id. |
-| `enabledSigningAlgs` | _[]string_ | EnabledSigningAlgs is a list of allowed JWT signing algorithms.<br/>When discovery is enabled, the effective set is the intersection<br/>between this list and the provider's discovered supported algorithms.<br/>By default `RS256` is used if nothing has been discovered or specified. |
+| `enabledSigningAlgs` | _[]string_ | EnabledSigningAlgs is a list of allowed JWT signing algorithms.<br/>When discovery is enabled, the effective set is the intersection<br/>between this list and the provider's discovered supported algorithms.<br/>By default `RS256` is used if nothing has been discovered or specified.<br/>Accepted values are `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`,<br/>`ES256`, `ES384`, `ES512`, `EdDSA`, `HS256`, `HS384`, `HS512`, and the<br/>ML-DSA (FIPS 204, RFC 9964) algorithms `ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87`. |
 
 ### Provider
 

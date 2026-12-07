@@ -327,6 +327,9 @@ type OIDCOptions struct {
 	// When discovery is enabled, the effective set is the intersection
 	// between this list and the provider's discovered supported algorithms.
 	// By default `RS256` is used if nothing has been discovered or specified.
+	// Accepted values are `RS256`, `RS384`, `RS512`, `PS256`, `PS384`, `PS512`,
+	// `ES256`, `ES384`, `ES512`, `EdDSA`, `HS256`, `HS384`, `HS512`, and the
+	// ML-DSA (FIPS 204, RFC 9964) algorithms `ML-DSA-44`, `ML-DSA-65` and `ML-DSA-87`.
 	EnabledSigningAlgs []string `yaml:"enabledSigningAlgs,omitempty"`
 }
 

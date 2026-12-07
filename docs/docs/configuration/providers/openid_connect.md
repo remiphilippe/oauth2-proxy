@@ -8,6 +8,22 @@ OpenID Connect is a spec for OAUTH 2.0 + identity that is implemented by many ma
 This provider was originally built against CoreOS Dex, and we will use it as an example.
 The OpenID Connect Provider (OIDC) can also be used to connect to other Identity Providers such as Okta, an example can be found below.
 
+#### Signing algorithms
+
+ID tokens are verified with the algorithms the provider advertises in `id_token_signing_alg_values_supported`,
+narrowed by `--oidc-enabled-signing-alg` when it is set. Besides the RSA, ECDSA and EdDSA algorithms, ID tokens
+signed with ML-DSA (FIPS 204, [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html)) are supported: `ML-DSA-44`,
+`ML-DSA-65` and `ML-DSA-87`. The provider publishes ML-DSA keys in its JWKS as `AKP` keys; with
+`--oidc-public-key-file`, give a PEM `PUBLIC KEY` (PKIX) file.
+
+ML-DSA signatures are large (2420 bytes for ML-DSA-44, 4627 bytes for ML-DSA-87), so each token is several
+kilobytes: an ML-DSA-87 JWT is about 6.6 KB. The cookie session store splits a session larger than 4000 bytes
+into `_oauth2_proxy_0`, `_oauth2_proxy_1`, ...; a session holding an ML-DSA-87 ID token and access token takes
+five cookies and a `Cookie` request header of about 18 KB. Check the header size limits of any proxy or load
+balancer in front of oauth2-proxy, or use the Redis session store (only a ticket is kept in the cookie) or
+`--session-cookie-minimal`. Options that pass tokens upstream, such as `--pass-access-token` and
+`--set-authorization-header`, add headers of the same size per token.
+
 #### Dex
 
 To configure the OIDC provider for Dex, perform the following steps:

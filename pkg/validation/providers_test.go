@@ -36,6 +36,15 @@ var _ = Describe("Providers", func() {
 		},
 	}
 
+	validMLDSASigningAlgorithmsProvider := options.Provider{
+		ID:           "ProviderIDMLDSASigningAlgorithms",
+		ClientID:     "ClientID",
+		ClientSecret: "ClientSecret",
+		OIDCConfig: options.OIDCOptions{
+			EnabledSigningAlgs: []string{"ML-DSA-44", "ML-DSA-65", "ML-DSA-87"},
+		},
+	}
+
 	invalidOIDCSigningAlgorithmCaseProvider := options.Provider{
 		ID:           "ProviderIDInvalidOIDCSigningAlgorithmCase",
 		ClientID:     "ClientID",
@@ -112,6 +121,14 @@ var _ = Describe("Providers", func() {
 			options: &options.Options{
 				Providers: options.Providers{
 					validOIDCSigningAlgorithmsProvider,
+				},
+			},
+			errStrings: []string{},
+		}),
+		Entry("with ML-DSA OIDC signing algorithms", &validateProvidersTableInput{
+			options: &options.Options{
+				Providers: options.Providers{
+					validMLDSASigningAlgorithmsProvider,
 				},
 			},
 			errStrings: []string{},
